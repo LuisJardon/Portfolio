@@ -9,6 +9,7 @@ const webs = [
   ["judo-astures", "https://judoastures.es/"],
   ["gestionbarber", "https://gestionbarber.rozadasnas.duckdns.org/"],
   ["happiness", "https://luisjp1999.neocities.org/"],
+  ["mi-dia", "https://mi-dia-tea.pages.dev/"],
 ];
 const soloEsta = process.argv[2];
 

@@ -459,6 +459,52 @@ export const proyectos: Proyecto[] = [
     },
   },
   {
+    slug: "mi-dia",
+    titulo: "Mi Día",
+    destacado: false,
+    anio: "2026",
+    tipo: { es: "Web app", en: "Web app" },
+    desc: {
+      es: "Agenda visual con pictogramas y fotos para personas con TEA: ver el día, prepararlo e imprimirlo.",
+      en: "Visual schedule with pictograms and photos for autistic people: view the day, plan it and print it.",
+    },
+    tags: ["JavaScript", "PWA"],
+    img: "mi-dia.webp",
+    alt: { es: "Agenda de Mi Día con la actividad de ahora, la siguiente y las de la mañana", en: "Mi Día schedule showing the current activity, the next one and the morning ones" },
+    completa: "completa/mi-dia.webp",
+    web: "https://mi-dia-tea.pages.dev/",
+    pagina: {
+      rol: { es: "Proyecto personal", en: "Personal project" },
+      resumen: {
+        es: "Una web sencilla para estructurar el día de personas con TEA con pictogramas, fotos propias y una versión para imprimir.",
+        en: "A simple website to structure the day of autistic people with pictograms, their own photos and a printable version.",
+      },
+      reto: {
+        es: "Que sea clara y tranquila para quien la usa y rápida de preparar para la familia, sin registro y sin anuncios.",
+        en: "Making it clear and calm for the person using it and quick to set up for the family, with no sign-up and no ads.",
+      },
+      hecho: {
+        es: [
+          "Agenda por días con «ahora» y «después», y actividades por mañana, mediodía y tarde.",
+          "Buscador de pictogramas de ARASAAC, Mulberry y OpenMoji, o una foto hecha con el móvil.",
+          "Rutinas guardadas y versión para imprimir y colgar en un corcho.",
+          "Funciona como app (PWA), guarda todo en el propio dispositivo y se publica sola en Cloudflare Pages con cada cambio.",
+        ],
+        en: [
+          "Day-by-day schedule with “now” and “next”, and activities split into morning, midday and afternoon.",
+          "Pictogram search across ARASAAC, Mulberry and OpenMoji, or a photo taken with the phone.",
+          "Saved routines and a printable version to pin on a corkboard.",
+          "Works as an app (PWA), keeps everything on the device and deploys itself to Cloudflare Pages on every change.",
+        ],
+      },
+      resultado: {
+        es: "Una herramienta pequeña y útil, sin cookies ni cuentas, que se puede usar desde el móvil o en papel.",
+        en: "A small, useful tool with no cookies or accounts, usable on a phone or on paper.",
+      },
+      stack: ["HTML", "CSS", "JavaScript", "PWA", "Cloudflare Pages"],
+    },
+  },
+  {
     slug: "happiness-co",
     titulo: "Happiness&Co",
     destacado: false,
