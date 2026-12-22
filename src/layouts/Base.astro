@@ -148,5 +148,7 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID;
       }
       .motion-toggle[hidden] { display: none; }
     </style>
+    {/* Visitas: Cloudflare Web Analytics, sin cookies. Solo en la web publicada. */}
+    {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f39eeb381da84259845afd3cdf988f39"}'></script>}
   </body>
 </html>
