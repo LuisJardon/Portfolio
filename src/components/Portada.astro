@@ -146,11 +146,11 @@ const tiposFlujo = ["empresa", "negocio"] as const;
 
       <div class="proy-grid">
         {destacados.map((p, i) => (
-          <article class={`proy ${p.privado ? "es-privado" : "con-enlace"} ${i === 0 ? "proy-grande" : ""}`} data-proy>
+          <article class={`proy ${p.privado ? "es-privado" : "con-enlace"} ${i % 3 === 0 ? "proy-grande" : ""}`} data-proy>
             <div class="ventana">
               <div class="ventana-barra"><i></i><i></i><i></i><span>{barra(p)}</span></div>
               <div class={`ventana-img ${p.encaje === "icono" ? "es-icono" : ""}`}>
-                <img src={img(p.completa ?? p.img)} alt={p.alt[lang]} loading="lazy" width="720" />
+                <img src={img(p.completa ?? p.img)} alt={p.alt[lang]} loading="lazy" width="720" style={p.recorte && `object-position: ${p.recorte}`} />
                 {p.privado && p.nota && <span class="sello-privado">{p.nota[lang]}</span>}
               </div>
             </div>

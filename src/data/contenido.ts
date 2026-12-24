@@ -33,6 +33,8 @@ export interface Proyecto {
   alt: Txt;
   /** Imagen tipo icono: no se recorta. */
   encaje?: "icono";
+  /** Qué parte de la imagen se ve cuando la tarjeta la recorta (object-position). */
+  recorte?: string;
   /** Captura de la página de inicio entera (public/img/completa/). */
   completa?: string;
   web?: string;
@@ -75,50 +77,53 @@ export const conPagina = () => proyectos.filter((p) => !p.privado);
 
 export const proyectos: Proyecto[] = [
   {
-    slug: "cafe-jardon",
-    titulo: "Café Jardón",
+    slug: "buzon",
+    titulo: "Buzón de Nochevieja",
     destacado: true,
     anio: "2026",
-    tipo: { es: "Demo", en: "Demo" },
+    tipo: { es: "Proyecto propio", en: "Personal project" },
     desc: {
-      es: "Web para una cafetería de especialidad en Gijón: intro en 3D, cada café en su recipiente real al hacer scroll y un configurador para hacerte tu pedido.",
-      en: "Website for a specialty coffee shop in Gijón: a 3D intro, every coffee in its real cup as you scroll, and a builder to put together your order.",
+      es: "Un buzón en 3D donde tus amigos te dejan cartas que nadie puede leer hasta que dan las doce en Nochevieja. Cada uno decora el suyo y lo comparte.",
+      en: "A 3D mailbox where friends leave you letters nobody can read until midnight on New Year's Eve. Everyone decorates and shares their own.",
     },
-    tags: ["Astro", "Three.js", "GSAP"],
-    img: "cafe-jardon.webp",
-    alt: { es: "Portada de Café Jardón con vasos de café en 3D", en: "Café Jardón home page with 3D coffee cups" },
-    completa: "completa/cafe-jardon.webp",
-    web: "https://cafeteria.luisjardonpiquero.com/",
-    repo: "https://github.com/LuisJardon/cafe-jardon",
+    tags: ["Three.js", "GSAP", "Cloudflare"],
+    img: "buzon.webp",
+    recorte: "top left",
+    alt: { es: "Portada del buzón: un elfo pesca cartas de un buzón amarillo en una plaza nevada", en: "Mailbox home page: an elf fishes letters out of a yellow mailbox in a snowy square" },
+    web: "https://buzon.luisjardonpiquero.com/",
     pagina: {
-      rol: { es: "Diseño, 3D y desarrollo", en: "Design, 3D and development" },
+      rol: { es: "Idea, 3D, desarrollo y servidor", en: "Concept, 3D, development and backend" },
       resumen: {
-        es: "Una cafetería ficticia de Gijón para enseñar lo que se puede hacer con 3D y animación en una web que, además, funciona: eliges tu café y haces el pedido.",
-        en: "A made-up coffee shop in Gijón to show what 3D and motion can do on a site that also works: you build your coffee and place the order.",
+        es: "Creas tu buzón, pasas el enlace y tus amigos te escriben. Las cartas se quedan cerradas hasta las campanadas, cuando salen volando una a una. La idea de los mensajes que se abren en una fecha viene de Abeto, llevada a la Nochevieja española.",
+        en: "You create a mailbox, share the link and your friends write to you. Letters stay sealed until the midnight chimes, when they fly out one by one. The idea of messages that open on a set date comes from Abeto, brought to the Spanish New Year's Eve.",
       },
       reto: {
-        es: "Que una web con mucho movimiento siga siendo fácil de leer, rápida en móvil y útil, no solo bonita.",
-        en: "Keeping a motion-heavy site easy to read, fast on mobile and actually useful, not just pretty.",
+        es: "Que las cartas no se puedan leer antes de hora ni mirando el código, que cualquiera pueda usarlo sin registrarse y que una escena 3D funcione bien en el móvil.",
+        en: "Making sure letters can't be read early, not even by inspecting the code, letting anyone use it without signing up, and getting a 3D scene to work well on phones.",
       },
       hecho: {
         es: [
-          "Escena 3D modelada por código con Three.js: vasos con el logo, un grano que se parte y rasga la pantalla.",
-          "Cada bebida en su recipiente real (espresso en demitasse, latte en vaso, Chemex para el filtro), documentado antes de modelarlo.",
-          "Configurador \"Hazte tu café\" con precio en vivo y pedido guardado en el navegador.",
-          "Versión móvil propia: el 3D se coloca midiendo el hueco libre para no tapar nunca el texto.",
+          "Escena 3D modelada por código con Three.js: la plaza nevada, la torre con la hora real y un elfo que roba cartas con una caña.",
+          "Las cartas las guarda el servidor (Cloudflare Workers y D1), que no las entrega sin el código del dueño ni antes de las doce.",
+          "Sin cuentas: cada buzón se abre con un código secreto del que solo se guarda una huella.",
+          "Buzones, sobres y sellos personalizables, y un vídeo para Instagram con el buzón de cada uno, creado en su propio dispositivo.",
         ],
         en: [
-          "3D scene modelled in code with Three.js: branded cups and a coffee bean that cracks and tears the screen.",
-          "Every drink in its real vessel (espresso in a demitasse, latte in a glass, Chemex for filter), researched before modelling.",
-          "\"Build your coffee\" configurator with live pricing and an order saved in the browser.",
-          "A dedicated mobile layout: the 3D measures the free space so it never covers text.",
+          "3D scene modelled in code with Three.js: a snowy square, a tower showing the real time and an elf stealing letters with a fishing rod.",
+          "Letters live on the server (Cloudflare Workers and D1), which won't hand them over without the owner's code or before midnight.",
+          "No accounts: each mailbox opens with a secret code, and only its hash is stored.",
+          "Customisable mailboxes, envelopes and seals, plus an Instagram video of each person's mailbox, rendered on their own device.",
         ],
       },
       resultado: {
-        es: "Publicada en mi dominio y en GitHub Pages, con despliegue automático en cada cambio.",
-        en: "Live on my domain and on GitHub Pages, deployed automatically on every change.",
+        es: "En línea desde diciembre de 2026, gratis y sin anuncios. Las cartas se abren la noche del 31.",
+        en: "Live since December 2026, free and with no ads. Letters open on the night of the 31st.",
       },
-      stack: ["Astro", "TypeScript", "Three.js", "GSAP", "Lenis"],
+      stack: ["Three.js", "GSAP", "JavaScript", "Vite", "Cloudflare Workers", "D1"],
+      galeria: [
+        { img: "buzon-decorar.webp", alt: { es: "Panel para decorar el buzón con colores, adornos y gorro", en: "Panel to decorate the mailbox with colours, ornaments and a hat" } },
+        { img: "buzon-campanadas.webp", alt: { es: "Las cartas forman un reloj alrededor del 2027 y el buzón se abre", en: "Letters form a clock around 2027 as the mailbox opens" } },
+      ],
     },
   },
   {
@@ -213,6 +218,53 @@ export const proyectos: Proyecto[] = [
         en: "In production, and redeployed from scratch when the original server was lost.",
       },
       stack: ["React", "TypeScript", "Vite", "FastAPI", "Python", "MySQL", "Android", "Docker", "Nginx"],
+    },
+  },
+  {
+    slug: "cafe-jardon",
+    titulo: "Café Jardón",
+    destacado: true,
+    anio: "2026",
+    tipo: { es: "Demo", en: "Demo" },
+    desc: {
+      es: "Web para una cafetería de especialidad en Gijón: intro en 3D, cada café en su recipiente real al hacer scroll y un configurador para hacerte tu pedido.",
+      en: "Website for a specialty coffee shop in Gijón: a 3D intro, every coffee in its real cup as you scroll, and a builder to put together your order.",
+    },
+    tags: ["Astro", "Three.js", "GSAP"],
+    img: "cafe-jardon.webp",
+    alt: { es: "Portada de Café Jardón con vasos de café en 3D", en: "Café Jardón home page with 3D coffee cups" },
+    completa: "completa/cafe-jardon.webp",
+    web: "https://cafeteria.luisjardonpiquero.com/",
+    repo: "https://github.com/LuisJardon/cafe-jardon",
+    pagina: {
+      rol: { es: "Diseño, 3D y desarrollo", en: "Design, 3D and development" },
+      resumen: {
+        es: "Una cafetería ficticia de Gijón para enseñar lo que se puede hacer con 3D y animación en una web que, además, funciona: eliges tu café y haces el pedido.",
+        en: "A made-up coffee shop in Gijón to show what 3D and motion can do on a site that also works: you build your coffee and place the order.",
+      },
+      reto: {
+        es: "Que una web con mucho movimiento siga siendo fácil de leer, rápida en móvil y útil, no solo bonita.",
+        en: "Keeping a motion-heavy site easy to read, fast on mobile and actually useful, not just pretty.",
+      },
+      hecho: {
+        es: [
+          "Escena 3D modelada por código con Three.js: vasos con el logo, un grano que se parte y rasga la pantalla.",
+          "Cada bebida en su recipiente real (espresso en demitasse, latte en vaso, Chemex para el filtro), documentado antes de modelarlo.",
+          "Configurador \"Hazte tu café\" con precio en vivo y pedido guardado en el navegador.",
+          "Versión móvil propia: el 3D se coloca midiendo el hueco libre para no tapar nunca el texto.",
+        ],
+        en: [
+          "3D scene modelled in code with Three.js: branded cups and a coffee bean that cracks and tears the screen.",
+          "Every drink in its real vessel (espresso in a demitasse, latte in a glass, Chemex for filter), researched before modelling.",
+          "\"Build your coffee\" configurator with live pricing and an order saved in the browser.",
+          "A dedicated mobile layout: the 3D measures the free space so it never covers text.",
+        ],
+      },
+      resultado: {
+        es: "Publicada en mi dominio y en GitHub Pages, con despliegue automático en cada cambio.",
+        en: "Live on my domain and on GitHub Pages, deployed automatically on every change.",
+      },
+      stack: ["Astro", "TypeScript", "Three.js", "GSAP", "Lenis"],
     },
   },
   {

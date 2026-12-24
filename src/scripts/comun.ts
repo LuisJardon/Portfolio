@@ -62,7 +62,7 @@ if (!reducir) {
       .fromTo(".trazo", { strokeDashoffset: 1, fillOpacity: 0 }, { strokeDashoffset: 0, duration: 1.3, stagger: 0.35, ease: "power2.inOut" }, 0)
       .to(".trazo", { fillOpacity: 1, strokeWidth: 0, duration: 0.6 }, 1.2);
     $$("[data-titulo]").forEach((t) => {
-      const s = SplitText.create(t, { type: "chars", mask: "chars" });
+      const s = SplitText.create(t, { type: "words,chars", mask: "chars" });
       gsap.from(s.chars, { yPercent: 100, stagger: 0.02, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: t, start: "top 85%" } });
     });
     $$("[data-sube]").forEach((el) => gsap.from(el, { y: 30, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
