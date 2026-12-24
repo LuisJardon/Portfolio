@@ -94,8 +94,8 @@ export const proyectos: Proyecto[] = [
     pagina: {
       rol: { es: "Idea, 3D, desarrollo y servidor", en: "Concept, 3D, development and backend" },
       resumen: {
-        es: "Creas tu buzón, pasas el enlace y tus amigos te escriben. Las cartas se quedan cerradas hasta las campanadas, cuando salen volando una a una. La idea de los mensajes que se abren en una fecha viene de Abeto, llevada a la Nochevieja española.",
-        en: "You create a mailbox, share the link and your friends write to you. Letters stay sealed until the midnight chimes, when they fly out one by one. The idea of messages that open on a set date comes from Abeto, brought to the Spanish New Year's Eve.",
+        es: "Creas tu buzón, pasas el enlace y tus amigos te escriben. Las cartas se quedan cerradas hasta las campanadas, cuando salen volando una a una.",
+        en: "You create a mailbox, share the link and your friends write to you. Letters stay sealed until the midnight chimes, when they fly out one by one.",
       },
       reto: {
         es: "Que las cartas no se puedan leer antes de hora ni mirando el código, que cualquiera pueda usarlo sin registrarse y que una escena 3D funcione bien en el móvil.",
